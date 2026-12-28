@@ -12,7 +12,7 @@ const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('ru-RU'
 let game=JSON.parse(localStorage.getItem('flipper_save')||'null')||{cash:50000,rep:0,owned:[],ads:[],logs:[],bought:0,sold:0};
 let tab='market', listings=[], chatSession=null;
 // После публикации Cloudflare Worker вставь его URL сюда.
-const AI_ENDPOINT='https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
+const AI_ENDPOINT='https://buyandsellyourphone.sergeikarbushev1999.workers.dev/';
 const models=['iPhone 11 128 ГБ','iPhone 12 64 ГБ','iPhone 13 128 ГБ','iPhone 14 128 ГБ','Samsung Galaxy S21','Samsung Galaxy S22','Xiaomi 12T Pro','iPhone XR 64 ГБ','iPhone 12 — разбит экран','Google Pixel 7'];
 const sellers=['Артём','Максим','Данил','Алина','Илья','Кирилл','Саша','Мария','Егор','Никита'];
 function gen(i){let base=[14500,20500,28500,36500,24500,31500,22000,9500,8500,25500][i%10],bad=i%7===4?'Слабая батарея':i%9===8?'Разбит экран':'Следы использования',clean=i%4===0;return{id:'m'+i,name:models[i%10],price:Math.round((base*(clean?1.04:.82)+(i*791%2600))/100)*100,market:Math.round(base*1.12),seller:sellers[i%10],city:['Москва','Казань','Самара','Екатеринбург','Тула'][i%5],condition:clean?'Хорошее':bad,defect:clean?'Нет':bad,battery:clean?91:72+i%17,desc:clean?'Полностью рабочий, комплект на фото.':'Работает, есть нюанс — всё показал на фото.'}}
